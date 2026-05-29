@@ -15,10 +15,13 @@ In all three models, census-tract income (`renda_setor`) is included as a covari
 ```
 .
 ├── entrada/
-│   └── 20240615_carnestotais_att_nonans.csv   # cleaned input data
+│   ├── 20240615_carnestotais_att_nonans.csv   # cleaned input data
+│   └── brazil-states.geojson                  # Brazil states GeoJSON (Figure 2 maps)
 ├── notebooks/
-│   └── 02-analise_estatistica.ipynb           # main analysis notebook
-├── saida/                                     # generated figures, tables, model summaries
+│   └── Retailers.ipynb                        # main analysis notebook
+├── saida/                                     # generated figures (matching manuscript Figure 2A-D, 3, 4, S1-S4)
+├── docs/
+│   └── Carta_Resposta_Revisor_Valores.docx    # reviewer response letter
 ├── requirements.txt
 └── README.md
 ```
@@ -35,7 +38,7 @@ source .venv/bin/activate          # macOS / Linux
 pip install -r requirements.txt
 
 # 3. Launch Jupyter
-jupyter notebook notebooks/02-analise_estatistica.ipynb
+jupyter notebook notebooks/Retailers.ipynb
 ```
 
 Run the cells in order. Outputs (figures in 600 DPI PNG and SVG, HTML interactive charts, model-summary images) are written to `saida/`.
@@ -44,14 +47,14 @@ Run the cells in order. Outputs (figures in 600 DPI PNG and SVG, HTML interactiv
 
 `20240615_carnestotais_att_nonans.csv` contains 2 336 records collected via the *Do Pasto ao Prato* citizen-science platform between 15 March 2023 and 2 September 2023, for the state of Rio Grande do Norte. Numeric columns use a `.` decimal separator. Missing values are represented as empty cells (NaN on load).
 
-## Optional: choropleth maps
+## Choropleth maps (Figure 2)
 
-The notebook includes choropleth maps of slaughterhouse origins (Figure 2 in the paper). These require a Brazil-states GeoJSON with a `sigla` (state abbreviation) property at `entrada/brazil-states.geojson`. If the file is missing those cells will fail; you can either provide the file or skip those cells.
+The notebook produces the choropleth maps of slaughterhouse origin states (Figure 2 in the manuscript) using `entrada/brazil-states.geojson`, which is included in the repository. The notebook also includes a download fallback that fetches the file on first run if it is missing.
 
 ## Hypothesis-by-hypothesis sample sizes
 
 | Hypothesis | n | Notes |
 |---|---|---|
-| H1 (distance) | 2 194 | after dropping rows with missing `renda_setor` |
-| H2 (processing) | 156 | requires non-null `porte_loja`, `renda_setor`, `processamento` |
+| H1 (distance) | 2,194 | after dropping rows with missing `renda_setor` |
+| H2 (processing) | 156 / **155** | 156 records meet the filter (non-null `porte_loja`, `renda_setor`, `processamento`); the multinomial logit is fit on **n = 155** after excluding the Convenience store category (n = 1, perfect separation) |
 | H3 (sanitary, beef only) | 949 | beef only, dropping missing critical vars |
