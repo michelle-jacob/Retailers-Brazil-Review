@@ -20,8 +20,6 @@ In all three models, census-tract income (`renda_setor`) is included as a covari
 ├── notebooks/
 │   └── Retailers.ipynb                        # main analysis notebook
 ├── saida/                                     # generated figures (matching manuscript Figure 2A-D, 3, 4, S1-S4)
-├── docs/
-│   └── Carta_Resposta_Revisor_Valores.docx    # reviewer response letter
 ├── requirements.txt
 └── README.md
 ```

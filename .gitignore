@@ -30,3 +30,6 @@ ENV/
 # (Static figures Figure_2A-D, 3, 4, S3, S4, Table_S1, S2 ARE tracked)
 saida/Figure_S1_H1_distance_boxplot.html
 saida/Figure_S2_H1_income_scatter.html
+
+# Reviewer correspondence — kept local, not shared in the public repository
+docs/
